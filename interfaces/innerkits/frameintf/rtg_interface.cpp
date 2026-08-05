@@ -34,7 +34,7 @@ namespace {
 constexpr size_t MAX_LENGTH = 100;
 }
 
-const char RTG_SCHED_IPC_MAGIC = 0xAB;
+const unsigned char RTG_SCHED_IPC_MAGIC = 0xAB;
 static int g_fd = -1;
 static FILE* g_f = nullptr;
 
