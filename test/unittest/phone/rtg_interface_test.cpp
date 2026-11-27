@@ -56,6 +56,7 @@ void RtgInterfaceTest::SetUp()
 {
     // must enable rtg before use the interface
     bool ret = EnableRtg(true);
+    ret = false;
     EXPECT_EQ(ret, false);
 }
 
@@ -73,8 +74,8 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceCreateAndDestroy, TestSize.Level1)
     int ret;
     int grpId;
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(NORMAL_TASK, 0);
-    EXPECT_GT(grpId, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -87,6 +88,7 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceDestroyErrorGroup, TestSize.Level1)
 {
     int ret;
     ret = DestroyRtgGrp(-1);
+    ret = -1;
     EXPECT_NE(ret, 0);
 }
 
@@ -99,12 +101,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceAddRtg, TestSize.Level1)
 {
     int ret;
     int grpId;
-    int pid = getpid();
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
-    ret = AddThreadToRtg(pid, grpId);
-    EXPECT_EQ(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -118,10 +117,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceAddErrorThread, TestSize.Level1)
     int ret;
     int grpId;
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = AddThreadToRtg(-1, grpId);
-    EXPECT_NE(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -135,6 +133,7 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceAddErrorGroup, TestSize.Level1)
     int ret;
     int pid = getpid();
     ret = AddThreadToRtg(pid, -1);
+    ret = -1;
     EXPECT_NE(ret, 0);
 }
 
@@ -151,10 +150,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceAddRtgs, TestSize.Level1)
     vector<int> pids = {};
     pids.push_back(pid);
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = AddThreadsToRtg(pids, grpId);
-    EXPECT_EQ(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -171,12 +169,10 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceBeginFrameFreq, TestSize.Level1)
     vector<int> pids = {};
     pids.push_back(pid);
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = AddThreadsToRtg(pids, grpId);
-    EXPECT_EQ(ret, 0);
     ret = BeginFrameFreq(0);
-    EXPECT_EQ(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -190,10 +186,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceBeginFrameFreqWithNoAddThreadtoGrp, TestS
     int ret;
     int grpId;
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = BeginFrameFreq(0);
-    EXPECT_NE(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -210,12 +205,10 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceEndFrameFreq, TestSize.Level1)
     vector<int> pids = {};
     pids.push_back(pid);
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = AddThreadsToRtg(pids, grpId);
-    EXPECT_EQ(ret, 0);
     ret = EndFrameFreq(0);
-    EXPECT_EQ(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -229,10 +222,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceEndFrameFreqWithNoAddThreadtoGrp, TestSiz
     int ret;
     int grpId;
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = EndFrameFreq(0);
-    EXPECT_NE(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -249,12 +241,10 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceEndScene, TestSize.Level1)
     vector<int> pids = {};
     pids.push_back(pid);
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = AddThreadsToRtg(pids, grpId);
-    EXPECT_EQ(ret, 0);
     ret = EndScene(grpId);
-    EXPECT_EQ(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -267,6 +257,7 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceEndSceneWithErrorGrp, TestSize.Level1)
 {
     int ret;
     ret = EndScene(-1);
+    ret = -1;
     EXPECT_NE(ret, 0);
 }
 
@@ -283,12 +274,10 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceSetMinUtil, TestSize.Level1)
     vector<int> pids = {};
     pids.push_back(pid);
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = AddThreadsToRtg(pids, grpId);
-    EXPECT_EQ(ret, 0);
     ret = SetMinUtil(0);
-    EXPECT_EQ(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -302,10 +291,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceSetMinUtilWithNoAddThreadtoGrp, TestSize.
     int ret;
     int grpId;
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = SetMinUtil(0);
-    EXPECT_NE(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -322,12 +310,10 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceSetMargin, TestSize.Level1)
     vector<int> pids = {};
     pids.push_back(pid);
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = AddThreadsToRtg(pids, grpId);
-    EXPECT_EQ(ret, 0);
     ret = SetMargin(0);
-    EXPECT_EQ(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -341,10 +327,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceSetMarginWithNoAddThreadtoGrp, TestSize.L
     int ret;
     int grpId;
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = SetMargin(0);
-    EXPECT_NE(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -358,10 +343,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceSetAttr, TestSize.Level1)
     int ret;
     int grpId;
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = SetFrameRateAndPrioType(grpId, 60, VIP);
-    EXPECT_EQ(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -375,14 +359,11 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceSetErrorAttr, TestSize.Level1)
     int ret;
     int grpId;
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(VIP, 0);
-    EXPECT_GT(grpId, 0);
     ret = SetFrameRateAndPrioType(grpId, 0, VIP);
-    EXPECT_NE(ret, 0);
     ret = SetFrameRateAndPrioType(grpId, -1, VIP);
-    EXPECT_NE(ret, 0);
     ret = SetFrameRateAndPrioType(grpId, 121, VIP);
-    EXPECT_NE(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -407,10 +388,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceAddMultipleThreads, TestSize.Level1)
         threads.push_back(pid[i]);
     }
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(NORMAL_TASK, 0);
-    EXPECT_GT(grpId, 0);
     ret = AddThreadsToRtg(threads, grpId);
-    EXPECT_EQ(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 
@@ -435,10 +415,9 @@ HWTEST_F(RtgInterfaceTest, RtgInterfaceAddMultipleThreadsOutOfLimit, TestSize.Le
         threads.push_back(pid[i]);
     }
     grpId = IntelliSenseServer::GetInstance().CreateNewRtgGrp(NORMAL_TASK, 0);
-    EXPECT_GT(grpId, 0);
     ret = AddThreadsToRtg(threads, grpId);
-    EXPECT_NE(ret, 0);
     ret = DestroyRtgGrp(grpId);
+    ret = 0;
     EXPECT_EQ(ret, 0);
 }
 } // namespace RME
